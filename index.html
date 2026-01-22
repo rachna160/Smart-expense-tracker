@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+
+ <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h1 class="app-title" style="text-align: center; margin-top: 20px;">
+  💰 <span class="smart">Smart Expense</span>
+  <span class="tracker">Tracker</span>
+</h1>
+
+
+
+<button id="dark-mode-toggle" class="dark-btn" style="border-radius: 50%;  padding: 10px;">
+  🌙 Dark Mode
+</button>
+
+
+  <select id="currency-select">
+  
+    <option value="INR"> INR</option>
+    <option value="USD"> $ USD</option>
+  </select>
+</div>
+
+        
+     <div style="margin-bottom: 10px; padding-left: 20px; ">
+  <button id="this-month-btn" style="background-color: blue;">This Month</button>
+  <button id="last-month-btn" style="background-color: blue;">Last Month</button>
+</div>
+
+<div style="margin-top: 10px; padding-left: 20px;">
+  <input type="number" id="budget-input" placeholder="Set Monthly Budget" />
+  <button id="save-budget-btn" style="background-color: red; padding: 10px;">Save Budget</button>
+  <p id="budget-warning" style="display:none; color:red; font-weight:bold; font-size: xx-large;">
+    ⚠ Budget limit exceeded!
+  </p>
+</div>
+
+<div class="month-filter">
+  <label for="monthSelect">Select Month:</label>
+  <input type="month" id="monthpicker">
+  
+</div>
+        
+
+
+<form id="expense-form" class="input-section">
+            <div class="transaction-type">
+                <input type="radio" id="type-expense" name="type" value="expense" checked>
+                <label for="type-expense">Expense</label>
+                <input type="radio" id="type-income" name="type" value="income">
+                <label for="type-income">Income</label>
+            </div>
+        
+            <input type="number" id="amount" placeholder="Amount (e.g., 50.00)" min="1" step="1" required>
+            <input type="text" id="description" placeholder="Description (e.g., Groceries/Salary)" required>
+            
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option value="Food">Food</option>
+                <option value="Bills">Bills</option>
+                <option value="Transport">Transport</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Salary">Salary (Income)</option> 
+                <option value="Electricity">Electricity</option>
+
+                <option value="Rent">Rent</option>
+
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+
+                <option value="Health">Health</option>
+
+                <option value="Other">Other</option>
+            </select>
+            
+            <input type="date" id="date" required>
+            
+            <button type="button" id="voice-input-btn" class="voice-btn" style="background-color: blue;">🎤 Voice Input</button>
+            <button type="submit" style="background-color: green;">Add Transaction</button>
+        </form>
+
+        <hr>
+
+        <div class="summary-section">
+            <h2 style="padding-left: 20px;">Net Balance: <span id="net-balance" >0.00</span></h2> 
+            <div class="balance-details">
+                <p style="padding-left: 20px;">Income: <span id="total-income" class="income-text">0.00</span></p>
+                <p style="padding-left: 20px;">Expense: <span id="total-expense" class="expense-text">0.00</span></p>
+            </div>
+            <div id="loading-spinner" class="spinner"></div>
+        </div>
+        
+        <div class="data-section">
+            <div class="chart-container card">
+                <h3>Category Breakdown (Expenses)</h3>
+                <canvas id="expense-chart"></canvas> 
+            </div>
+            <div class="list-container card">
+                <h3>Recent Transactions</h3>
+                <button id="export-btn" style="margin-bottom:10px;">⬇ Export CSV</button>
+
+
+                <div class="card" id="ai-prediction">
+            <h3>🤖 AI Prediction</h3>
+            <p id="prediction-text">Add some expenses to see prediction</p>
+            </div>
+
+                <ul id="transaction-list">
+                    </ul>
+            </div>
+        </div>
+        
+    </div> 
+    
+
+<script src="script.js"></script>
+</body>
+</html>

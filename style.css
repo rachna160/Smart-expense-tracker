@@ -1,0 +1,409 @@
+:root {
+    --primary-color: #007bff; 
+    --accent-color: #ffc107; 
+    --background-color: #f4f6f9;
+    --card-color: #ffffff;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#currency-select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+ 
+
+.app-title {
+  font-size: 5rem;   
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.app-title .smart {
+  font-size: 4rem;   
+  font-weight: 800;
+  color: green;
+}
+
+
+.app-title .tracker {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #dc3545; 
+}
+
+
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.card {
+    background-color: var(--card-color);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Input Form Styles (Responsive) */
+.input-section {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap; 
+    margin-bottom: 30px;
+    background-color: var(--card-color);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+}
+
+.input-section input, .input-section select, .input-section button {
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    flex-grow: 1;
+    min-width: 150px;
+}
+
+.input-section button {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.input-section button:hover {
+    background-color: #0056b3;
+}
+
+/* Data Sections */
+.data-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 30px;
+}
+
+@media (max-width: 800px) {
+    .data-section {
+        grid-template-columns: 1fr; /* Mobile: Stack columns */
+    }
+}
+
+/* Transaction List */
+#transaction-list {
+    list-style: none;
+    padding: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+
+
+
+#transaction-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px dashed #eee;
+    font-size: 15px;
+    animation: slideIn 0.4s ease;
+}
+
+.expense-amount {
+    font-weight: 700;
+    color: #dc3545; /* Red for expense */
+}
+
+/* Loading Spinner */
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 1s linear infinite;
+    display: none; /* Hidden by default */
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Styling for the Income/Expense Radio Buttons */
+.transaction-type {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    min-width: 150px;
+}
+
+.transaction-type input[type="radio"] {
+    margin-right: 5px;
+}
+
+.transaction-type label {
+    margin-right: 15px;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Optional: Styling for summary text colors */
+.income-text {
+    color: green;
+    font-weight: bold;
+}
+
+.expense-text {
+    color: red;
+    font-weight: bold;
+}
+
+/* Adjust the input-section layout if needed */
+.input-section {
+    /* ... ensure 'flex-wrap: wrap;' is there ... */
+    align-items: center;
+}
+
+/* 🌙 Dark Mode */
+body.dark {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+body.dark .card,
+body.dark .input-section {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+body.dark input,
+body.dark select,
+body.dark button {
+  background-color: #2a2a2a;
+  color: #ffffff;
+  border: 1px solid #444;
+}
+
+body.dark button:hover {
+  opacity: 0.9;
+}
+
+body.dark .expense-text {
+  color: #ff6b6b;
+}
+
+body.dark .income-text {
+  color: #51cf66;
+}
+
+
+#ai-prediction {
+  margin-top: 15px;
+  border-left: 5px solid #6c63ff;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+button {
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+
+
+.month-filter {
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-left: 20px;
+}
+
+.month-filter input {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+
+/* Mobile view */
+@media (max-width: 768px) {
+
+  .container {
+    padding: 12px;
+  }
+
+  .summary {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .summary-card {
+    width: 100%;
+  }
+
+  form {
+    animation: slideInBottom 0.4s ease;
+  }
+}
+
+
+@keyframes slideInBottom {
+  from {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+button:active {
+  transform: scale(0.95);
+}
+
+
+@media (max-width: 768px) {
+
+  .expense-item {
+    animation: fadeSlide 0.3s ease;
+  }
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+* {
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .input-section {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .input-section input,
+  .input-section select,
+  .input-section button {
+    width: 100%;
+  }
+}
+@media (max-width: 600px) {
+
+  #transaction-list li {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  #transaction-list span {
+    word-break: break-word;
+  }
+}
+
+.dark-btn {
+  float: right;
+}
+
+@media (max-width: 600px) {
+  .dark-btn {
+    float: none;
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  * {
+    animation-duration: 0.3s !important;
+  }
+}
+
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .input-section {
+    gap: 14px;
+  }
+
+  .input-section input,
+  .input-section select {
+    flex: 1 1 48%;
+  }
+
+  .input-section button {
+    flex: 1 1 100%;
+  }
+}
+
+.chart-container {
+  width: 100%;
+}
+
+canvas {
+  max-width: 100% !important;
+  height: auto !important;
+}
